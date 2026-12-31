@@ -1,0 +1,1430 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA Studio | استوديو الوسائط</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#080b16;
+  --card:#111729;
+  --surface:#171f34;
+  --border:#29344c;
+  --blue:#38bdf8;
+  --purple:#a78bfa;
+  --green:#34d399;
+  --text:#f8fafc;
+  --muted:#8996ad;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Cairo',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  padding:24px 14px;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 10% 0%,#18356855,transparent 40%),
+    radial-gradient(ellipse at 100% 90%,#6625a633,transparent 40%),
+    var(--bg);
+}
+
+.app{
+  max-width:520px;
+  margin:auto;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:28px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  box-shadow:0 8px 30px #38bdf833;
+}
+
+.brand h2{
+  font-size:19px;
+  font-weight:900;
+}
+
+.brand p{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.online{
+  border:1px solid #34d39944;
+  background:#34d39912;
+  color:var(--green);
+  padding:7px 11px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.online::before{
+  content:'● ';
+}
+
+.hero{
+  padding:25px 22px;
+  border-radius:23px;
+  background:linear-gradient(130deg,#172d53,#25204b 65%,#33204b);
+  border:1px solid #ffffff13;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:23px;
+}
+
+.hero::after{
+  content:'✦';
+  position:absolute;
+  left:18px;
+  top:10px;
+  font-size:85px;
+  color:#ffffff0b;
+}
+
+.hero small{
+  color:#93c5fd;
+  font-size:12px;
+  font-weight:700;
+}
+
+.hero h1{
+  font-size:25px;
+  margin:8px 0;
+  font-weight:900;
+}
+
+.hero p{
+  color:#c0cce0;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:22px 2px 12px;
+}
+
+.section-heading h3{
+  font-size:15px;
+}
+
+.section-heading span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:6px;
+  gap:7px;
+  background:#0d1323;
+  border:1px solid var(--border);
+  border-radius:17px;
+  margin-bottom:18px;
+}
+
+.tab-btn{
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  padding:13px 5px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.tab-btn.active{
+  color:white;
+  background:linear-gradient(120deg,#087bbd,#6654d9);
+  box-shadow:0 5px 20px #2563eb44;
+}
+
+.panel{
+  display:none;
+  animation:appear .3s ease;
+}
+
+.panel.active{
+  display:block;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.drop-zone{
+  display:block;
+  padding:28px 15px;
+  text-align:center;
+  background:linear-gradient(145deg,#151e32,#101729);
+  border:1.5px dashed #405477;
+  border-radius:19px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.drop-zone:hover,.drop-zone.dragover{
+  border-color:var(--blue);
+  background:#16304a;
+}
+
+.drop-icon{
+  width:65px;
+  height:65px;
+  margin:0 auto 13px;
+  display:grid;
+  place-items:center;
+  border-radius:20px;
+  font-size:29px;
+  background:linear-gradient(135deg,#164e75,#4c3285);
+  box-shadow:0 7px 24px #2563eb30;
+}
+
+.drop-zone p{
+  font-weight:800;
+  font-size:14px;
+}
+
+.drop-zone span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:7px;
+}
+
+input[type=file]{
+  display:none;
+}
+
+.preview-box{
+  display:none;
+  margin-top:15px;
+  padding:12px;
+  background:#0c1425;
+  border:1px solid var(--border);
+  border-radius:17px;
+  text-align:center;
+}
+
+.preview-box img,.preview-box video{
+  width:100%;
+  max-height:230px;
+  object-fit:contain;
+  border-radius:12px;
+  background:#050914;
+}
+
+.file-meta{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.field{
+  margin-top:17px;
+}
+
+.field label{
+  display:block;
+  color:#cbd5e1;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+input[type=text],select{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#0d1425;
+  color:white;
+  outline:none;
+  font-size:13px;
+  transition:.2s;
+}
+
+input:focus,select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #38bdf815;
+}
+
+select option{
+  background:#111729;
+}
+
+.range-header{
+  display:flex;
+  justify-content:space-between;
+}
+
+.range-badge{
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:var(--blue);
+  margin-top:9px;
+}
+
+.btn{
+  display:block;
+  width:100%;
+  border:0;
+  border-radius:13px;
+  padding:14px;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+  text-decoration:none;
+  text-align:center;
+  transition:.2s;
+  margin-top:17px;
+}
+
+.btn:active{
+  transform:scale(.97);
+}
+
+.btn-primary{
+  color:white;
+  background:linear-gradient(110deg,#0284c7,#6366f1);
+  box-shadow:0 7px 22px #2563eb35;
+}
+
+.btn-accent{
+  color:white;
+  background:linear-gradient(110deg,#9333ea,#6366f1);
+  box-shadow:0 7px 22px #9333ea30;
+}
+
+.btn-download{
+  display:none;
+  background:linear-gradient(110deg,#059669,#34d399);
+  color:#052e16;
+}
+
+.btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.audio-player{
+  display:none;
+  width:100%;
+  margin-top:15px;
+}
+
+.status{
+  text-align:center;
+  font-size:12px;
+  min-height:22px;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+.status.ok{color:#34d399}
+.status.err{color:#fb7185}
+.status.info{color:#60c9fa}
+
+/* الشرح والأسئلة الشائعة */
+
+.info-section{
+  margin-top:30px;
+  padding:20px 15px;
+  border:1px solid var(--border);
+  background:linear-gradient(145deg,#111b30,#101526);
+  border-radius:19px;
+}
+
+.info-section h3{
+  font-size:16px;
+  margin-bottom:10px;
+}
+
+.info-section>p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+.faq-item{
+  border:1px solid var(--border);
+  background:#0d1425;
+  border-radius:12px;
+  margin-top:9px;
+  overflow:hidden;
+}
+
+.faq-item summary{
+  padding:13px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:800;
+  color:#e2e8f0;
+}
+
+.faq-item p{
+  padding:0 13px 13px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+}
+
+/* روابط الصفحات */
+
+.footer-links{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:17px;
+}
+
+.footer-links button{
+  border:1px solid var(--border);
+  background:#172238;
+  color:#cbd5e1;
+  padding:11px 5px;
+  border-radius:11px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.footer-links button:hover{
+  background:#243758;
+  border-color:var(--blue);
+}
+
+/* النوافذ */
+
+.info-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#000b;
+  backdrop-filter:blur(8px);
+  padding:18px;
+  align-items:center;
+  justify-content:center;
+}
+
+.info-overlay.show{
+  display:flex;
+}
+
+.info-modal{
+  width:100%;
+  max-width:450px;
+  max-height:85vh;
+  overflow-y:auto;
+  background:#111a2d;
+  border:1px solid #34415e;
+  border-radius:20px;
+  padding:21px;
+  box-shadow:0 20px 70px #0009;
+  animation:appear .25s ease;
+}
+
+.info-modal h2{
+  font-size:19px;
+  margin-bottom:14px;
+  color:#93c5fd;
+}
+
+.info-modal p{
+  font-size:12px;
+  line-height:2.1;
+  color:#cbd5e1;
+  margin-bottom:12px;
+}
+
+.info-modal a{
+  color:#60c9fa;
+  text-decoration:none;
+}
+
+.close-info{
+  width:100%;
+  padding:12px;
+  background:linear-gradient(110deg,#087bbd,#6654d9);
+  color:white;
+  border:0;
+  border-radius:12px;
+  font-weight:800;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* أزرار الموافقة */
+
+.agree-btn{
+  width:100%;
+  padding:13px;
+  background:linear-gradient(110deg,#059669,#34d399);
+  color:#052e16;
+  border:0;
+  border-radius:12px;
+  font-weight:900;
+  font-size:13px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* نافذة الموافقة السفلية */
+
+.consent-banner{
+  position:fixed;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 24px);
+  max-width:480px;
+  z-index:2000;
+  display:none;
+  padding:15px;
+  background:linear-gradient(145deg,#17243d,#111a2d);
+  border:1px solid #405477;
+  border-radius:16px;
+  box-shadow:0 12px 45px #000b;
+  animation:bannerAppear .4s ease;
+}
+
+.consent-banner.show{
+  display:block;
+}
+
+@keyframes bannerAppear{
+  from{
+    opacity:0;
+    transform:translate(-50%,25px);
+  }
+  to{
+    opacity:1;
+    transform:translate(-50%,0);
+  }
+}
+
+.consent-banner h3{
+  font-size:13px;
+  color:#93c5fd;
+  margin-bottom:6px;
+}
+
+.consent-banner p{
+  color:#cbd5e1;
+  font-size:11px;
+  line-height:1.9;
+}
+
+.consent-actions{
+  display:flex;
+  gap:8px;
+  margin-top:11px;
+}
+
+.consent-actions button{
+  flex:1;
+  border:0;
+  padding:10px 7px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.consent-accept{
+  background:linear-gradient(110deg,#059669,#34d399);
+  color:#052e16;
+}
+
+.consent-terms{
+  background:#263653;
+  color:#e2e8f0;
+}
+
+.consent-dismiss{
+  position:absolute;
+  left:10px;
+  top:8px;
+  border:0;
+  background:transparent;
+  color:#8996ad;
+  font-size:19px;
+  cursor:pointer;
+  padding:3px 7px;
+}
+
+.footer{
+  margin-top:25px;
+  padding:18px 10px;
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+
+.footer strong{
+  color:#a5b4fc;
+  font-size:12px;
+}
+
+.footer p{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+  line-height:1.8;
+}
+
+@media(max-width:380px){
+  .hero h1{font-size:21px}
+  .brand h2{font-size:16px}
+  body{padding:15px 10px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h2>NOVA STUDIO</h2>
+      <p>MEDIA CONVERTER</p>
+    </div>
+  </div>
+  <div class="online">جاهز للعمل</div>
+</header>
+
+<div class="hero">
+  <small>✦ مساحة إبداعية متكاملة</small>
+  <h1>استوديو الوسائط</h1>
+  <p>حوّل ملفاتك بسهولة، استخرج الصوت من الفيديو، وغيّر صيغ صورك في مكان واحد.</p>
+</div>
+
+<div class="section-heading">
+  <h3>ماذا تريد أن تفعل؟</h3>
+  <span>اختر الأداة المناسبة</span>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="imageTab">🖼️ تحويل الصور</button>
+  <button class="tab-btn" data-tab="videoTab">🎵 استخراج الصوت</button>
+</div>
+
+<!-- قسم الصور -->
+
+<section class="panel active" id="imageTab">
+
+  <label class="drop-zone" id="imgDropZone" for="imgInput">
+    <div class="drop-icon">📷</div>
+    <p>اختر صورة من جهازك</p>
+    <span>JPG · PNG · WEBP · وغيرها</span>
+    <input type="file" id="imgInput" accept="image/*">
+  </label>
+
+  <div class="preview-box" id="imgPreviewBox">
+    <img id="imgPreview" alt="معاينة الصورة">
+    <div class="file-meta" id="imgMeta"></div>
+  </div>
+
+  <div class="field">
+    <label>✏️ اسم الصورة الجديد</label>
+    <input type="text" id="imgTitleInput" placeholder="اكتب اسم الصورة...">
+  </div>
+
+  <div class="field">
+    <label>🎨 صيغة الصورة</label>
+    <select id="imgFormat">
+      <option value="image/png">PNG - جودة عالية</option>
+      <option value="image/jpeg">JPG - حجم أصغر</option>
+      <option value="image/webp">WEBP - صيغة حديثة</option>
+    </select>
+  </div>
+
+  <div class="field" id="qualityField">
+    <div class="range-header">
+      <label>جودة الصورة</label>
+      <span class="range-badge" id="imgQualityVal">90%</span>
+    </div>
+    <input type="range" id="imgQuality" min="10" max="100" value="90">
+  </div>
+
+  <button class="btn btn-primary" id="imgConvertBtn" disabled>
+    ✨ تحويل الصورة الآن
+  </button>
+
+  <a class="btn btn-download" id="imgDownloadBtn" download>
+    ↓ تحميل الصورة
+  </a>
+
+  <div class="status" id="imgStatus"></div>
+</section>
+
+<!-- قسم الفيديو -->
+
+<section class="panel" id="videoTab">
+
+  <label class="drop-zone" id="vidDropZone" for="vidInput">
+    <div class="drop-icon">🎬</div>
+    <p>اختر فيديو من جهازك</p>
+    <span>استخرج الصوت واحفظه بصيغة WAV</span>
+    <input type="file" id="vidInput" accept="video/*">
+  </label>
+
+  <div class="preview-box" id="vidPreviewBox">
+    <video id="vidPreview" controls playsinline></video>
+    <div class="file-meta" id="vidMeta"></div>
+  </div>
+
+  <div class="field">
+    <label>✏️ اسم ملف الصوت</label>
+    <input type="text" id="vidTitleInput" placeholder="اكتب اسم الصوت...">
+  </div>
+
+  <button class="btn btn-accent" id="vidConvertBtn" disabled>
+    🎵 استخراج الصوت
+  </button>
+
+  <audio class="audio-player" id="audioPlayer" controls></audio>
+
+  <a class="btn btn-download" id="vidDownloadBtn" download>
+    ↓ تحميل ملف الصوت
+  </a>
+
+  <div class="status" id="vidStatus"></div>
+</section>
+
+<!-- شرح الموقع والأسئلة الشائعة -->
+
+<section class="info-section">
+
+  <h3>📚 تعرف على أدواتنا</h3>
+
+  <p>
+    يوفر NOVA STUDIO أدوات سهلة لتحويل الصور واستخراج الصوت
+    من الفيديو مباشرة من متصفحك.
+  </p>
+
+  <h3>🖼️ ما الفرق بين صيغ الصور؟</h3>
+
+  <details class="faq-item">
+    <summary>ما هي صيغة PNG؟</summary>
+    <p>
+      صيغة تحافظ على جودة الصورة وتدعم الخلفيات الشفافة،
+      وهي مناسبة للشعارات والتصاميم.
+    </p>
+  </details>
+
+  <details class="faq-item">
+    <summary>ما هي صيغة JPG؟</summary>
+    <p>
+      صيغة شائعة للصور الفوتوغرافية، وتساعد على تقليل حجم
+      الملفات، لكنها لا تدعم الشفافية.
+    </p>
+  </details>
+
+  <details class="faq-item">
+    <summary>ما هي صيغة WebP؟</summary>
+    <p>
+      صيغة حديثة توفر عادة حجماً أقل مع جودة جيدة،
+      وتناسب استخدام الصور على الإنترنت.
+    </p>
+  </details>
+
+  <h3 style="margin-top:20px">🎵 كيف يعمل استخراج الصوت؟</h3>
+
+  <details class="faq-item">
+    <summary>كيف أحصل على الصوت من الفيديو؟</summary>
+    <p>
+      اختر الفيديو من جهازك، ثم اضغط استخراج الصوت.
+      يحاول المتصفح قراءة المسار الصوتي وتحويله إلى ملف WAV
+      يمكنك تشغيله وتحميله.
+    </p>
+  </details>
+
+  <details class="faq-item">
+    <summary>هل يتم رفع ملفاتي إلى الإنترنت؟</summary>
+    <p>
+      لا، تتم معالجة الملفات محلياً داخل المتصفح
+      ولا نرسل الصور أو الفيديوهات إلى خادم الموقع.
+    </p>
+  </details>
+
+</section>
+
+<!-- روابط الصفحات الأربع -->
+
+<div class="footer-links">
+  <button onclick="openInfo('privacy')">🔒 سياسة الخصوصية</button>
+  <button onclick="openInfo('about')">✨ من نحن</button>
+  <button onclick="openInfo('contact')">✉️ تواصل معنا</button>
+  <button onclick="openInfo('terms')">📋 شروط الاستخدام</button>
+</div>
+
+<!-- نافذة المعلومات -->
+
+<div class="info-overlay" id="infoOverlay"
+     onclick="if(event.target===this)closeInfo()">
+
+  <div class="info-modal">
+    <h2 id="infoTitle"></h2>
+    <div id="infoContent"></div>
+
+    <button class="agree-btn" id="termsAgreeBtn"
+            style="display:none" onclick="acceptTerms()">
+      ✓ موافق على شروط الاستخدام
+    </button>
+
+    <button class="close-info" id="closeInfoBtn" onclick="closeInfo()">
+      إغلاق النافذة
+    </button>
+  </div>
+
+</div>
+
+<!-- نافذة الموافقة السفلية -->
+
+<div class="consent-banner" id="consentBanner">
+
+  <button class="consent-dismiss" onclick="dismissConsent()"
+          aria-label="إغلاق">×</button>
+
+  <h3>📋 شروط استخدام NOVA STUDIO</h3>
+
+  <p>
+    باستخدامك الموقع، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.
+    يمكنك قراءة الشروط قبل الموافقة.
+  </p>
+
+  <div class="consent-actions">
+    <button class="consent-accept" onclick="acceptTerms()">
+      ✓ موافق
+    </button>
+
+    <button class="consent-terms" onclick="openInfo('terms')">
+      قراءة الشروط
+    </button>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <strong>✦ NOVA STUDIO</strong>
+  <p>أدواتك الإبداعية في مكان واحد.</p>
+  <p>🔒 ملفاتك تتم معالجتها محلياً على جهازك.</p>
+  <p>© 2026 NOVA STUDIO - جميع الحقوق محفوظة</p>
+</footer>
+
+</div>
+
+<script>
+
+// ---------- التبويبات ----------
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  };
+});
+
+// ---------- أسماء الملفات ----------
+
+function sanitizeFileName(name,fallback){
+  return name.trim().replace(/[\\/:*?"<>|]/g,'_')||fallback;
+}
+
+function setStatus(el,msg,type){
+  el.textContent=msg;
+  el.className='status '+(type||'');
+}
+
+// ---------- السحب والإفلات ----------
+
+function attachDrop(zone,callback){
+  zone.addEventListener('dragover',e=>{
+    e.preventDefault();
+    zone.classList.add('dragover');
+  });
+
+  zone.addEventListener('dragleave',()=>{
+    zone.classList.remove('dragover');
+  });
+
+  zone.addEventListener('drop',e=>{
+    e.preventDefault();
+    zone.classList.remove('dragover');
+    callback(e.dataTransfer.files[0]);
+  });
+}
+
+// ---------- محول الصور ----------
+
+const imgInput=document.getElementById('imgInput');
+const imgPreview=document.getElementById('imgPreview');
+const imgPreviewBox=document.getElementById('imgPreviewBox');
+const imgTitleInput=document.getElementById('imgTitleInput');
+const imgFormat=document.getElementById('imgFormat');
+const imgQuality=document.getElementById('imgQuality');
+const imgQualityVal=document.getElementById('imgQualityVal');
+const imgConvertBtn=document.getElementById('imgConvertBtn');
+const imgDownloadBtn=document.getElementById('imgDownloadBtn');
+const imgStatus=document.getElementById('imgStatus');
+
+let currentImageFile=null;
+let imgObjectUrl=null;
+let imgSourceUrl=null;
+
+function updateQualityVisibility(){
+  document.getElementById('qualityField').style.display=
+  imgFormat.value==='image/png'?'none':'block';
+}
+
+updateQualityVisibility();
+
+imgFormat.onchange=updateQualityVisibility;
+
+imgQuality.oninput=()=>{
+  imgQualityVal.textContent=imgQuality.value+'%';
+};
+
+function handleImageFile(file){
+
+  if(!file||!file.type.startsWith('image/')){
+    setStatus(imgStatus,'اختر صورة صحيحة.','err');
+    return;
+  }
+
+  currentImageFile=file;
+
+  imgTitleInput.value=file.name.replace(/\.[^/.]+$/,'');
+
+  if(imgSourceUrl)URL.revokeObjectURL(imgSourceUrl);
+
+  imgSourceUrl=URL.createObjectURL(file);
+
+  imgPreview.onload=()=>{
+    imgPreviewBox.style.display='block';
+    imgConvertBtn.disabled=false;
+    imgDownloadBtn.style.display='none';
+
+    document.getElementById('imgMeta').textContent=
+      file.name+' • '+(file.size/1024).toFixed(1)+' KB';
+
+    setStatus(imgStatus,'','');
+  };
+
+  imgPreview.src=imgSourceUrl;
+}
+
+imgInput.onchange=e=>handleImageFile(e.target.files[0]);
+
+attachDrop(document.getElementById('imgDropZone'),handleImageFile);
+
+imgConvertBtn.onclick=()=>{
+  if(!currentImageFile)return;
+
+  const type=imgFormat.value;
+  const name=sanitizeFileName(imgTitleInput.value,'صورة_محولة');
+
+  const canvas=document.createElement('canvas');
+
+  canvas.width=imgPreview.naturalWidth;
+  canvas.height=imgPreview.naturalHeight;
+
+  const ctx=canvas.getContext('2d');
+
+  if(type==='image/jpeg'){
+    ctx.fillStyle='#fff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+  }
+
+  ctx.drawImage(imgPreview,0,0);
+
+  const ext={
+    'image/png':'png',
+    'image/jpeg':'jpg',
+    'image/webp':'webp'
+  }[type];
+
+  canvas.toBlob(blob=>{
+
+    if(!blob){
+      setStatus(imgStatus,'تعذر تحويل الصورة.','err');
+      return;
+    }
+
+    if(imgObjectUrl)URL.revokeObjectURL(imgObjectUrl);
+
+    imgObjectUrl=URL.createObjectURL(blob);
+
+    imgDownloadBtn.href=imgObjectUrl;
+    imgDownloadBtn.download=name+'.'+ext;
+    imgDownloadBtn.textContent='↓ تحميل '+name+'.'+ext;
+    imgDownloadBtn.style.display='block';
+
+    setStatus(
+      imgStatus,
+      '✓ تم تحويل الصورة بنجاح! الحجم: '+(blob.size/1024).toFixed(1)+' KB',
+      'ok'
+    );
+
+  },type,Number(imgQuality.value)/100);
+};
+
+// ---------- استخراج الصوت ----------
+
+const vidInput=document.getElementById('vidInput');
+const vidPreview=document.getElementById('vidPreview');
+const vidPreviewBox=document.getElementById('vidPreviewBox');
+const vidTitleInput=document.getElementById('vidTitleInput');
+const vidConvertBtn=document.getElementById('vidConvertBtn');
+const audioPlayer=document.getElementById('audioPlayer');
+const vidDownloadBtn=document.getElementById('vidDownloadBtn');
+const vidStatus=document.getElementById('vidStatus');
+
+let currentVideoFile=null;
+let vidPreviewUrl=null;
+let audioObjectUrl=null;
+
+function handleVideoFile(file){
+
+  if(!file||!file.type.startsWith('video/')){
+    setStatus(vidStatus,'اختر ملف فيديو صحيحاً.','err');
+    return;
+  }
+
+  currentVideoFile=file;
+
+  vidTitleInput.value=file.name.replace(/\.[^/.]+$/,'');
+
+  if(vidPreviewUrl)URL.revokeObjectURL(vidPreviewUrl);
+
+  vidPreviewUrl=URL.createObjectURL(file);
+  vidPreview.src=vidPreviewUrl;
+
+  vidPreviewBox.style.display='block';
+
+  document.getElementById('vidMeta').textContent=
+    file.name+' • '+(file.size/1048576).toFixed(2)+' MB';
+
+  vidConvertBtn.disabled=false;
+  audioPlayer.style.display='none';
+  vidDownloadBtn.style.display='none';
+
+  setStatus(vidStatus,'','');
+}
+
+vidInput.onchange=e=>handleVideoFile(e.target.files[0]);
+
+attachDrop(document.getElementById('vidDropZone'),handleVideoFile);
+
+// ---------- إنشاء WAV ----------
+
+function audioBufferToWav(buffer){
+
+  const channels=Math.min(buffer.numberOfChannels,2);
+  const rate=buffer.sampleRate;
+  const length=buffer.length*channels*2;
+
+  const ab=new ArrayBuffer(44+length);
+  const view=new DataView(ab);
+
+  function write(offset,str){
+    for(let i=0;i<str.length;i++)
+      view.setUint8(offset+i,str.charCodeAt(i));
+  }
+
+  write(0,'RIFF');
+  view.setUint32(4,36+length,true);
+  write(8,'WAVE');
+  write(12,'fmt ');
+  view.setUint32(16,16,true);
+  view.setUint16(20,1,true);
+  view.setUint16(22,channels,true);
+  view.setUint32(24,rate,true);
+  view.setUint32(28,rate*channels*2,true);
+  view.setUint16(32,channels*2,true);
+  view.setUint16(34,16,true);
+  write(36,'data');
+  view.setUint32(40,length,true);
+
+  const data=[];
+
+  for(let i=0;i<channels;i++)
+    data.push(buffer.getChannelData(i));
+
+  let offset=44;
+
+  for(let i=0;i<buffer.length;i++){
+
+    for(let c=0;c<channels;c++){
+
+      const s=Math.max(-1,Math.min(1,data[c][i]));
+
+      view.setInt16(
+        offset,
+        s<0?s*32768:s*32767,
+        true
+      );
+
+      offset+=2;
+    }
+  }
+
+  return new Blob([ab],{type:'audio/wav'});
+}
+
+// ---------- زر استخراج الصوت ----------
+
+vidConvertBtn.onclick=async()=>{
+
+  if(!currentVideoFile)return;
+
+  const name=sanitizeFileName(vidTitleInput.value,'صوت_مستخرج');
+
+  vidConvertBtn.disabled=true;
+  audioPlayer.style.display='none';
+  vidDownloadBtn.style.display='none';
+
+  let ctx;
+
+  setStatus(vidStatus,'جاري استخراج الصوت... يرجى الانتظار','info');
+
+  try{
+
+    const ab=await currentVideoFile.arrayBuffer();
+
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+
+    if(!AudioCtx)throw new Error('AudioContext unavailable');
+
+    ctx=new AudioCtx();
+
+    const audioBuffer=await ctx.decodeAudioData(ab);
+
+    const wav=audioBufferToWav(audioBuffer);
+
+    await ctx.close();
+    ctx=null;
+
+    if(audioObjectUrl)URL.revokeObjectURL(audioObjectUrl);
+
+    audioObjectUrl=URL.createObjectURL(wav);
+
+    audioPlayer.src=audioObjectUrl;
+    audioPlayer.style.display='block';
+
+    vidDownloadBtn.href=audioObjectUrl;
+    vidDownloadBtn.download=name+'.wav';
+    vidDownloadBtn.textContent='↓ تحميل '+name+'.wav';
+    vidDownloadBtn.style.display='block';
+
+    setStatus(
+      vidStatus,
+      '✓ تم استخراج الصوت بنجاح! الحجم: '+(wav.size/1048576).toFixed(2)+' MB',
+      'ok'
+    );
+
+  }catch(err){
+
+    console.error(err);
+
+    setStatus(
+      vidStatus,
+      'تعذر استخراج الصوت. قد يكون ترميز الفيديو غير مدعوم أو الملف كبيراً.',
+      'err'
+    );
+
+  }finally{
+
+    if(ctx)await ctx.close().catch(()=>{});
+
+    vidConvertBtn.disabled=false;
+  }
+};
+
+// ---------- حفظ الموافقة ----------
+
+const CONSENT_KEY='nova_studio_terms_accepted';
+
+function hasAcceptedTerms(){
+  try{
+    return localStorage.getItem(CONSENT_KEY)==='yes';
+  }catch(err){
+    return false;
+  }
+}
+
+function acceptTerms(){
+
+  try{
+    localStorage.setItem(CONSENT_KEY,'yes');
+  }catch(err){
+    console.error('تعذر حفظ الموافقة',err);
+  }
+
+  document.getElementById('consentBanner').classList.remove('show');
+
+  closeInfo();
+}
+
+function dismissConsent(){
+  // إخفاء مؤقت فقط، ولا يتم حفظ الموافقة.
+  document.getElementById('consentBanner').classList.remove('show');
+}
+
+function showConsentIfNeeded(){
+
+  if(!hasAcceptedTerms()){
+    document.getElementById('consentBanner').classList.add('show');
+  }else{
+    document.getElementById('consentBanner').classList.remove('show');
+  }
+}
+
+// ---------- صفحات المعلومات ----------
+
+const infoPages={
+
+  privacy:{
+    title:'🔒 سياسة الخصوصية',
+    content:`
+      <p>
+        يحترم NOVA STUDIO خصوصيتك. تتم معالجة الصور
+        والفيديوهات داخل متصفحك، ولا يتم رفع ملفاتك
+        إلى خوادم الموقع.
+      </p>
+
+      <p>
+        قد نستخدم ملفات تعريف الارتباط (Cookies)
+        مستقبلاً لتحسين تجربة الاستخدام، وقد نعرض
+        إعلانات من Google أو شركائها.
+      </p>
+
+      <p>
+        سيتم توضيح أي تقنيات إضافية لجمع البيانات
+        عند اعتمادها، وتحديث هذه السياسة عند الحاجة.
+      </p>
+    `
+  },
+
+  about:{
+    title:'✨ من نحن',
+    content:`
+      <p>
+        NOVA STUDIO هو موقع مجاني يوفر أدوات بسيطة
+        لتحويل الصور بين الصيغ المختلفة واستخراج
+        الصوت من الفيديوهات مباشرة داخل المتصفح.
+      </p>
+
+      <p>
+        هدفنا جعل التعامل مع ملفات الوسائط أسهل
+        وأسرع للجميع.
+      </p>
+    `
+  },
+
+  contact:{
+    title:'✉️ تواصل معنا',
+    content:`
+      <p>
+        هل واجهت مشكلة أو لديك اقتراح لتحسين الموقع؟
+        يسعدنا استقبال رسالتك.
+      </p>
+
+      <p>
+        البريد الإلكتروني:
+        <a href="mailto:bbrky357@gmail.com">
+          bbrky357@gmail.com
+        </a>
+      </p>
+
+      <button class="btn btn-primary" type="button"
+              onclick="copyEmail()">
+        📋 نسخ البريد الإلكتروني
+      </button>
+
+      <p id="copyEmailStatus" style="margin-top:10px"></p>
+    `
+  },
+
+  terms:{
+    title:'📋 شروط الاستخدام',
+    content:`
+      <p>
+        باستخدامك NOVA STUDIO فإنك توافق على استخدام
+        الأدوات بطريقة قانونية ومسؤولة.
+      </p>
+
+      <p>
+        المستخدم مسؤول عن امتلاك الحقوق أو الحصول
+        على الإذن اللازم للصور والفيديوهات والملفات
+        التي يقوم بتحويلها.
+      </p>
+
+      <p>
+        يمنع استخدام الموقع لانتهاك حقوق الملكية
+        الفكرية أو حقوق الآخرين.
+      </p>
+
+      <p>
+        <strong>إخلاء المسؤولية – الخدمة «كما هي»:</strong>
+        تُقدَّم الأداة كما هي، دون ضمان خلوّها من الأخطاء
+        أو الأعطال التقنية. ولا يتحمل الموقع المسؤولية
+        عن أي خطأ فني أو فقدان للملفات قد يحدث أثناء
+        التحويل داخل المتصفح. يُنصح بالاحتفاظ بنسخة
+        احتياطية من الملفات الأصلية.
+      </p>
+
+      <p>
+        <strong>التعديل على الشروط والإعلانات:</strong>
+        يحق للموقع تحديث شروط الاستخدام في أي وقت،
+        وقد يعرض الموقع إعلانات من أطراف ثالثة مستقبلاً.
+      </p>
+    `
+  }
+
+};
+
+// ---------- نسخ البريد الإلكتروني ----------
+
+async function copyEmail(){
+
+  const email='bbrky357@gmail.com';
+  const status=document.getElementById('copyEmailStatus');
+
+  try{
+
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(email);
+    }else{
+      const field=document.createElement('textarea');
+      field.value=email;
+      field.style.position='fixed';
+      field.style.opacity='0';
+      document.body.appendChild(field);
+      field.select();
+
+      const copied=document.execCommand('copy');
+      field.remove();
+
+      if(!copied)throw new Error('Copy failed');
+    }
+
+    if(status)status.textContent='✓ تم نسخ البريد الإلكتروني';
+
+  }catch(err){
+
+    if(status){
+      status.textContent='تعذر النسخ تلقائياً. يمكنك تحديد البريد ونسخه.';
+    }
+  }
+}
+
+// ---------- فتح وإغلاق النوافذ ----------
+
+function openInfo(page){
+
+  const data=infoPages[page];
+
+  if(!data)return;
+
+  document.getElementById('infoTitle').textContent=data.title;
+
+  document.getElementById('infoContent').innerHTML=data.content;
+
+  const agreeButton=document.getElementById('termsAgreeBtn');
+  const closeButton=document.getElementById('closeInfoBtn');
+
+  if(page==='terms'){
+
+    agreeButton.style.display='block';
+    closeButton.style.display='none';
+
+  }else{
+
+    agreeButton.style.display='none';
+    closeButton.style.display='block';
+
+  }
+
+  document.getElementById('infoOverlay').classList.add('show');
+
+  document.body.style.overflow='hidden';
+}
+
+function closeInfo(){
+
+  document.getElementById('infoOverlay').classList.remove('show');
+
+  document.body.style.overflow='';
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeInfo();
+});
+
+// ---------- تنظيف الملفات المؤقتة ----------
+
+window.addEventListener('beforeunload',()=>{
+
+  [imgObjectUrl,imgSourceUrl,vidPreviewUrl,audioObjectUrl]
+  .forEach(url=>{
+    if(url)URL.revokeObjectURL(url);
+  });
+
+});
+
+// ---------- تشغيل نافذة الموافقة ----------
+
+showConsentIfNeeded();
+
+</script>
+</body>
+</html>
